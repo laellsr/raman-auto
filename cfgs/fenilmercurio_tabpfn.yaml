@@ -1,0 +1,29 @@
+# Verificação do TabPFN v2 pela automação (reproduz o caderno E11 da análise complementar).
+# Mesma base e cenários de fenilmercurio.yaml; só PLS-DA, PCA-LDA e os dois TabPFN, sem redes nem explicabilidade.
+saida: saidas_tabpfn
+
+dados:
+  rotulos:
+    Fenilmercurio1: FM1
+    Fenilmercurio2: FM2
+    Fenilmercúrio1: FM1
+    Fenilmercúrio2: FM2
+  grupo:
+    regex: '(dia\d+)'
+
+cenarios:
+  - nome: completo
+  - nome: sem_dia01
+    excluir_grupos: [dia01]
+
+modelos:
+  lineares: [PCA-LDA, PLS-DA]
+  nao_lineares: [TabPFN, PCA-TabPFN]   # requer: pip install tabpfn==10.2.0
+  usar_redes_profundas: false
+
+explicabilidade:
+  ativo: false
+
+bases:
+  - nome: brutos
+    pasta: ../../dados_espectros/bruto_rotulado_pelo_jonas

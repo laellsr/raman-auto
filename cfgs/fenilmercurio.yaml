@@ -1,0 +1,48 @@
+# Bases de eritrócitos expostos ao acetato de fenilmercúrio (dados de Lima, 2026).
+# Só o que foge do padrão precisa ser escrito aqui; o resto é deduzido das pastas.
+saida: saidas
+
+dados:
+  rotulos:                      # nome da subpasta -> rótulo curto
+    Fenilmercurio1: FM1
+    Fenilmercurio2: FM2
+    Fenilmercúrio1: FM1
+    Fenilmercúrio2: FM2
+  grupo:
+    regex: '(dia\d+)'           # doador = dia de aquisição, no fim do nome do arquivo
+
+cenarios:
+  - nome: completo
+  - nome: sem_dia01             # análise de sensibilidade sem o doador 1
+    excluir_grupos: [dia01]
+
+explicabilidade:
+  ativo: true
+  modelos: [PCA-LDA, PLS-DA, SVM-RBF, RamanNet]   # os que existirem no catálogo/redes
+  largura_janela_cm1: 24        # convertida em nº ímpar de canais pelo passo médio da grade (7 canais na A2)
+  substituicao: [media, interp]
+  n_regioes: 6
+  separacao_regioes_cm1: 15
+  sorteios_fidelidade: 200
+  bandas_interesse: [1375, 1553, 1585, 1640]   # Tabela tab:regioes do TCC
+
+retreino:                       # ROAR/KAR (Hooker et al., 2019); só tarefas binárias
+  ativo: true
+  modelos: [LDA, PCA-LDA, PLS-DA]
+  fracoes: [0.05, 0.10, 0.20, 0.30]
+  sorteios: 20
+  kar: true
+  # A faixa 1530–1660 cm^-1 veio da explicabilidade desta mesma base: testa necessidade, não confirma a região em doadores novos.
+  faixa_cm1: [1530, 1660]
+  oclusao_aninhada: true        # diagnóstico (E13): só acrescenta retreino_roar_aninhado_*.csv e retreino_kar_aninhado_*.csv
+
+# Diagnósticos que apenas acrescentam colunas/arquivos; os resultados do TCC não mudam.
+avaliacao:
+  metricas_por_doador: true     # E02: colunas "AB média por doador" e "AB (só doadores completos)"
+
+estatisticas:
+  concordancia_doadores: true   # E03: concordancia_doadores_<cenário>_<tarefa>.csv
+
+bases:
+  - nome: brutos                # 475 espectros brutos, 6 doadores
+    pasta: ../../dados_espectros/bruto_rotulado_pelo_jonas

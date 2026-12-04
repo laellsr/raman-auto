@@ -1,0 +1,4 @@
+# pastas de saida em qualquer nivel (saidas/, versao-*/saidas/ ...)
+saida*/
+
+__pycache__/

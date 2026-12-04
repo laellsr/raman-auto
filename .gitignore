@@ -1,0 +1,24 @@
+# --- Saídas das execuções (regeneráveis) -------------------------------------
+# saidas/, saidas_loop/, saida-23-11/, notebook/saidas/, notebook/saidas_validacao/ ...
+saida*/
+
+# Pacotes de modelos salvos (--salvar-modelos; podem passar de 500 MB com a Deep CNN)
+modelos/
+
+# --- Python --------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Raman Studio (Go) ---------------------------------------------------------
+# raman.exe é versionado de propósito; só as cópias de backup ficam de fora
+raman.exe~
+raman.exe.old
+
+# --- Editores e sistema --------------------------------------------------------
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

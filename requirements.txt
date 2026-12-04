@@ -1,0 +1,12 @@
+numpy==2.5.1
+scipy==1.18.1
+pandas==3.0.5
+scikit-learn==1.9.0
+matplotlib==3.11.2
+PyYAML==6.0.3
+# opcional (redes profundas): instale a variante CUDA adequada para a sua placa
+torch==2.5.1
+# opcional (TabPFN v2, modelos.nao_lineares: TabPFN / PCA-TabPFN): pip install tabpfn==10.2.0
+# usa os pesos v2 (Prior Labs License: Apache 2.0 + atribuição); os pesos 2.5+ têm licença não comercial e não são usados
+# mesmos resultados com numpy 2.3.5 e 2.5.1
+# tabpfn==10.2.0
